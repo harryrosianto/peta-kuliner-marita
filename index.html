@@ -6,7 +6,7 @@
 <title>Peta Kuliner Marita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Pixelify+Sans:wght@400;600&family=Caveat:wght@600;700&display=swap">
 <style>
 /* Layout: soft pastel pixel game — a framed map on the left, a simple list on the right, a duck mascot giving green tips; stacks on phones.
    Single light theme by design (soft pastel pixel-art palette), so colours are fixed and set explicitly. */
@@ -218,17 +218,47 @@ details.fold[open] summary{margin-bottom:10px}
 .step .x{width:32px;height:32px;border:2px solid var(--line);background:var(--pink);color:var(--fg);font-family:var(--f-pixel);font-size:.5rem;cursor:pointer;align-self:start}
 .step .wide{grid-column:1/3}
 @media (max-width:560px){.step{grid-template-columns:minmax(0,1fr) auto}.step .wide{grid-column:1/2}}
-</style>
+
+/* ===== art-fair collage layer: stickers, hand-drawn doodles, washi tape, riso grain ===== */
+:root{--f-hand:"Caveat", "Segoe Print", "Comic Sans MS", cursive}
+html{overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .45 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.mast{position:relative}
+.mast h1{text-shadow:3px 3px 0 var(--pink),-2px -2px 0 rgba(169,210,245,.95)}
+.hand{font-family:var(--f-hand);font-weight:700;font-size:1.55rem;line-height:1;color:#D9739B;margin:6px 0 0;transform:rotate(-2.5deg);transform-origin:left}
+.deco{position:absolute;pointer-events:none;z-index:3;line-height:0}
+.deco svg{display:block;overflow:visible}
+.sticker{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(4px 5px 0 rgba(91,78,126,.22))}
+.wiggle{animation:wiggle 2.4s steps(2) infinite}
+@keyframes wiggle{50%{rotate:6deg}}
+.mapcol,.side,.mapwrap{position:relative}
+.tape{position:absolute;z-index:4;width:96px;height:24px;pointer-events:none;opacity:.85;
+  background:repeating-linear-gradient(45deg,rgba(247,169,196,.75) 0 8px,rgba(255,255,255,.75) 8px 16px);box-shadow:0 1px 0 rgba(91,78,126,.15)}
+.tape.mint{background:repeating-linear-gradient(-45deg,rgba(168,224,200,.8) 0 7px,rgba(255,255,255,.7) 7px 14px)}
+.tape.sky{background:repeating-linear-gradient(90deg,rgba(169,210,245,.8) 0 6px,rgba(255,255,255,.65) 6px 12px)}
+.side-top h2,.sec h4.hand-u{padding-bottom:9px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='8'><path d='M1 5 q7 -6 14 0 t14 0 t14 0 t14 0' fill='none' stroke='%23F7A9C4' stroke-width='2.5' stroke-linecap='round'/></svg>") left bottom repeat-x;background-size:30px 6px}
+.bubble b{font-family:var(--f-hand);font-weight:700;font-size:1.5rem;line-height:1;color:#4F9B65;letter-spacing:0}
+.list li .stamp{border-radius:50%;transform:rotate(-7deg);border-style:dashed;box-shadow:2px 2px 0 var(--shadow)}
+.list li:nth-child(even) .stamp{transform:rotate(6deg)}
+.stamp{position:relative}
+.list li .stamp::after{content:"no.";position:absolute;top:-9px;left:-6px;font-family:var(--f-hand);font-weight:700;font-size:1rem;color:var(--fg);transform:rotate(-12deg)}
+.empty .px{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
+@media (max-width:700px){.deco.hide-sm{display:none}.mast h1 .deco{right:-6px!important;top:-28px!important}}
+@media (prefers-reduced-motion:reduce){.wiggle{animation:none}}</style>
 
 <div class="wrap">
   <header class="mast">
     <div class="brand">
       <span class="px duck" data-sprite="duck" data-px="5" aria-hidden="true"></span>
       <div>
-        <h1>PETA KULINER</h1>
+        <h1 style="position:relative;display:inline-block">PETA KULINER<span class="deco wiggle" style="right:-34px;top:-20px" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 40 40"><path d="M20 3 L24.5 15.5 L37.5 15.8 L27 23.8 L30.8 36.5 L20 29 L9.2 36.5 L13 23.8 L2.5 15.8 L15.5 15.5 Z" fill="#FFD97A" stroke="#5B4E7E" stroke-width="2.5" stroke-linejoin="round"/></svg></span><span class="deco hide-sm" style="right:-64px;top:20px" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z" fill="#A9D2F5" stroke="#5B4E7E" stroke-width="2.5" stroke-linejoin="round"/></svg></span></h1>
         <p class="sub">Jakarta &amp; Bandung · <b id="c-all">0</b> tempat makan enak</p>
+        <p class="hand">makan enak, sampahnya nol ya!</p>
       </div>
     </div>
+    <!-- hand-drawn doodles around the title -->
+    <span class="deco hide-sm" style="right:260px;top:30px" aria-hidden="true"><svg width="60" height="22" viewBox="0 0 60 22"><path d="M3 12 q6 -10 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#A8E0C8" stroke-width="4.5" stroke-linecap="round"/></svg></span>
     <div class="authbar">
       <span id="who"></span>
       <button class="btn small yellow" id="login-btn" type="button">MASUK</button>
@@ -242,6 +272,10 @@ details.fold[open] summary{margin-bottom:10px}
         <button class="tab" role="tab" id="tab-jakarta" data-city="jakarta" aria-selected="true">JAKARTA<small id="n-jakarta">0</small></button>
         <button class="tab" role="tab" id="tab-bandung" data-city="bandung" aria-selected="false">BANDUNG<small id="n-bandung">0</small></button>
       </div>
+      <div class="mapwrap">
+      <span class="tape" style="left:-14px;top:6px;rotate:-38deg" aria-hidden="true"></span>
+      <span class="tape mint" style="right:-12px;top:8px;rotate:34deg;width:80px" aria-hidden="true"></span>
+      <span class="deco sticker hide-sm" style="left:-12px;bottom:-18px;rotate:-10deg" data-sprite="onigiri" data-px="4" aria-hidden="true"></span>
       <div class="mapframe box" id="mapframe">
         <svg id="map" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Peta piksel kota"></svg>
         <div class="banner" id="banner" hidden>
@@ -254,9 +288,12 @@ details.fold[open] summary{margin-bottom:10px}
           <button type="button" id="z-reset" aria-label="Lihat seluruh kota">⌂</button>
         </div>
       </div>
+      </div>
       <p class="hint">Seret untuk menggeser · scroll atau cubit untuk zoom · ketuk pin untuk membuka catatan.<br>Data peta © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). Nama daerah hanya penanda kira-kira.</p>
 
-      <section class="tipbox box" aria-labelledby="tip-title">
+      <section class="tipbox box" aria-labelledby="tip-title" style="position:relative">
+        <span class="tape sky" style="left:40%;top:-13px;rotate:-4deg" aria-hidden="true"></span>
+        <span class="deco hide-sm" style="right:14px;top:10px;rotate:12deg" aria-hidden="true"><svg width="34" height="30" viewBox="0 0 40 36"><path d="M20 33 C6 23 2 16 4 10 C6 4 14 2 20 10 C26 2 34 4 36 10 C38 16 34 23 20 33Z" fill="#F7A9C4" stroke="#5B4E7E" stroke-width="2.5" stroke-linejoin="round"/></svg></span>
         <span class="px duck" data-sprite="duck" data-px="4" aria-hidden="true"></span>
         <div class="bubble">
           <b id="tip-title">KWEK! TIPS MAKAN HIJAU</b>
@@ -274,6 +311,9 @@ details.fold[open] summary{margin-bottom:10px}
     </section>
 
     <aside class="side box" aria-label="Daftar tempat">
+      <span class="tape" style="right:24px;top:-12px;rotate:6deg;width:84px" aria-hidden="true"></span>
+      <span class="deco sticker wiggle hide-sm" style="right:-14px;bottom:-20px;rotate:8deg" data-sprite="bowl" data-px="4" aria-hidden="true"></span>
+      <span class="deco sticker hide-sm" style="left:-16px;top:-24px;rotate:-12deg" data-sprite="chef" data-px="3" aria-hidden="true"></span>
       <div class="side-top">
         <h2 id="list-title">JAKARTA</h2>
         <button class="btn primary" id="add-btn" type="button">+ TANDAI</button>
