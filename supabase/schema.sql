@@ -42,6 +42,14 @@ create table if not exists public.places (
     (city = 'bandung' and lat between -6.98 and -6.78 and lng between 107.52 and 107.71)
   )
 );
+-- Kolom tambahan: jam buka, rute transum (langkah demi langkah), dan checklist zero waste.
+-- Ditulis sebagai ALTER supaya aman dijalankan ulang di proyek yang sudah ada.
+alter table public.places add column if not exists hours text not null default '' check (char_length(hours) <= 120);
+alter table public.places add column if not exists transit jsonb not null default '[]'::jsonb
+  check (jsonb_typeof(transit) = 'array' and jsonb_array_length(transit) <= 8 and octet_length(transit::text) <= 4000);
+alter table public.places add column if not exists eco jsonb not null default '{}'::jsonb
+  check (jsonb_typeof(eco) = 'object' and octet_length(eco::text) <= 600);
+
 create index if not exists places_user_idx on public.places(user_id);
 create index if not exists places_created_idx on public.places(created_at);
 

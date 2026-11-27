@@ -189,6 +189,48 @@ input[type=email]{width:100%;background:var(--well);border:3px solid var(--fg-so
 .authbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;width:100%;font-family:var(--f-term);font-size:1.2rem;color:var(--gold)}
 .report{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;border:3px dashed var(--fg-soft);padding:10px}
 .report select{width:auto;flex:1;min-width:160px}
+/* green mission */
+:root{--leaf:#5EC04A;--leaf-dark:#2E7D32}
+.leaves{display:inline-flex;gap:3px;vertical-align:1px}
+.leaves span{display:inline-block;width:10px;height:10px;background:var(--leaf);clip-path:polygon(50% 0,100% 0,100% 50%,50% 100%,0 100%,0 50%)}
+.leaves .off{background:#3A4380}
+.mission{margin-top:28px;padding:18px;display:grid;gap:14px}
+.mission h2{font-family:var(--f-pixel);font-weight:400;font-size:.85rem;line-height:1.5;margin:0;color:var(--leaf)}
+.mission h2::before{content:"";display:inline-block;width:14px;height:14px;margin-right:10px;vertical-align:-1px;background:var(--leaf);clip-path:polygon(50% 0,100% 0,100% 50%,50% 100%,0 100%,0 50%)}
+.mission p{margin:0;max-width:65ch}
+.tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.tips li{background:var(--well);border:3px solid var(--panel-2);padding:10px 12px;font-family:var(--f-term);font-size:1.2rem;line-height:1.15}
+.tips li b{display:block;font-family:var(--f-pixel);font-weight:400;font-size:.55rem;color:var(--gold);margin-bottom:6px;line-height:1.5}
+.scoreboard{display:flex;flex-wrap:wrap;gap:10px}
+.scoreboard div{background:var(--well);border:3px solid var(--leaf-dark);padding:8px 12px;font-family:var(--f-pixel);font-size:.52rem;line-height:1.7;color:var(--fg-soft)}
+.scoreboard b{display:block;font-weight:400;font-size:1rem;color:var(--leaf)}
+/* route timeline */
+.route{list-style:none;margin:0;padding:0}
+.route li{position:relative;padding:0 0 12px 34px;font-family:var(--f-term);font-size:1.2rem;line-height:1.15}
+.route li::before{content:"";position:absolute;left:11px;top:22px;bottom:0;border-left:3px dashed var(--fg-soft)}
+.route li:last-child::before{display:none}
+.route .node{position:absolute;left:0;top:0;width:25px;height:25px;border:3px solid #fff;background:var(--panel-2);box-shadow:2px 2px 0 #000}
+.route li.end .node{background:var(--red)}
+.route .ride{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;color:var(--fg-soft)}
+.mode{display:inline-block;font-family:var(--f-pixel);font-size:.48rem;line-height:1;padding:4px 5px;color:#fff;border:2px solid #fff;box-shadow:2px 2px 0 #000}
+.near{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.near button,.near span.chipnear{appearance:none;cursor:pointer;background:var(--well);border:2px solid var(--fg-soft);color:var(--fg);padding:4px 8px;font-family:var(--f-term);font-size:1.1rem;line-height:1.1;display:inline-flex;gap:6px;align-items:center}
+.near span.chipnear{cursor:default}
+.linkrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.ecolist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 14px;font-family:var(--f-term);font-size:1.2rem;line-height:1.15}
+.ecolist li::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--leaf);vertical-align:1px}
+.ecolist li.no{color:#5A649A}
+.ecolist li.no::before{background:transparent;border:2px solid #5A649A;width:5px;height:5px}
+.ecogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.ecogrid label{display:flex;gap:8px;align-items:flex-start;background:var(--well);border:3px solid var(--panel-2);padding:7px 9px;cursor:pointer;font-family:var(--f-term);font-size:1.15rem;line-height:1.1}
+.ecogrid input{width:18px;height:18px;accent-color:var(--leaf);flex:none;margin-top:1px}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:6px;background:var(--well);border:3px solid var(--panel-2);padding:8px}
+.step select,.step input{font-size:1.1rem}
+.step .x{width:32px;height:32px;border:2px solid #fff;background:var(--red);color:#fff;font-family:var(--f-pixel);font-size:.5rem;cursor:pointer;align-self:start}
+.step .wide{grid-column:1/3}
+a.btn{text-decoration:none;display:inline-block}
+@media (max-width:560px){.step{grid-template-columns:minmax(0,1fr) auto}.step .wide{grid-column:1/2}}
 </style>
 
 <div class="scan" aria-hidden="true"></div>
@@ -229,6 +271,23 @@ input[type=email]{width:100%;background:var(--well);border:3px solid var(--fg-so
         </div>
       </div>
       <p class="hint">Seret untuk menggeser · scroll atau cubit untuk zoom · ketuk pin untuk membuka catatan. Jalan, rel, sungai, dan pantai dari data asli; nama daerah hanya penanda kira-kira.<br>Data peta © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">OpenStreetMap contributors</a> (ODbL).</p>
+
+      <section class="mission box" aria-labelledby="m-title">
+        <h2 id="m-title">MISI HIJAU</h2>
+        <p>Makan enak tanpa bikin bumi sesak. Ke tempat makan naik KRL, MRT, Transjakarta, angkot, jalan kaki, atau bersepeda. Sampai di sana, kurangi sampah sekali pakai.</p>
+        <ul class="tips">
+          <li><b>BAWA SENJATA</b>Tumbler, wadah makan, dan tas belanja sendiri.</li>
+          <li><b>TOLAK PLASTIK</b>Bilang “nggak pakai sedotan, nggak pakai kantong”.</li>
+          <li><b>MAKAN DI TEMPAT</b>Pakai piring dan gelas yang bisa dicuci, bukan styrofoam.</li>
+          <li><b>PESAN SECUKUPNYA</b>Habiskan makananmu. Sisa makanan juga sampah.</li>
+          <li><b>NAIK TRANSUM</b>Cek kartu AKSES di setiap tempat untuk rute KRL, MRT, atau busnya.</li>
+        </ul>
+        <div class="scoreboard" aria-label="Skor misi hijau">
+          <div>BOLEH BAWA WADAH<b id="s-wadah">0</b></div>
+          <div>PUNYA RUTE TRANSUM<b id="s-transit">0</b></div>
+          <div>SKOR HIJAU 4+<b id="s-green">0</b></div>
+        </div>
+      </section>
     </section>
 
     <aside class="side box" aria-label="Daftar tempat">
@@ -250,6 +309,12 @@ input[type=email]{width:100%;background:var(--well);border:3px solid var(--fg-so
           <option value="new">Terbaru ditandai</option>
           <option value="rating">Nilai tertinggi</option>
           <option value="name">Nama A–Z</option>
+        </select></label>
+        <label class="field full"><span>MISI HIJAU</span><select id="flt-eco">
+          <option value="">Semua tempat</option>
+          <option value="wadah">Boleh bawa wadah / tumbler</option>
+          <option value="transit">Ada rute transum</option>
+          <option value="green">Skor hijau 4 ke atas</option>
         </select></label>
       </div>
       <p class="notice" id="status-note" hidden></p>
@@ -294,11 +359,24 @@ input[type=email]{width:100%;background:var(--well);border:3px solid var(--fg-so
       </div>
       <label class="field"><span>HARGA / ORANG</span><select id="f-price"></select></label>
       <label class="field doneonly"><span>BALIK LAGI?</span><select id="f-again"></select></label>
+      <label class="field full"><span>JAM BUKA</span><input type="text" id="f-hours" maxlength="120" placeholder="mis. 11.00–23.00, tutup Senin"></label>
 
       <label class="field full"><span id="f-dishes-lab">YANG DIPESAN / MENU ANDALAN</span><textarea id="f-dishes" maxlength="1500" placeholder="mis. Nasi timbel komplit, sayur asem, es cendol"></textarea></label>
       <label class="field full doneonly"><span>CERITA &amp; KESAN</span><textarea id="f-notes" maxlength="4000" placeholder="Rasa, suasana, momen yang diingat…"></textarea></label>
       <label class="field full"><span>TIPS</span><input type="text" id="f-tips" maxlength="300" placeholder="mis. Antre panjang jam 12, tutup Senin"></label>
 
+      <div class="field full">
+        <span>AKSES TRANSUM (OPSIONAL)</span>
+        <p class="note">Tulis rute naik transportasi umum ke sini, langkah demi langkah. Kosong pun tidak apa-apa: pengunjung tetap bisa membuka rute transum dari Google Maps.</p>
+        <div class="steps" id="f-steps"></div>
+        <div><button class="btn small" type="button" id="f-step-add">+ TAMBAH LANGKAH</button></div>
+        <p class="note" id="f-near-note"></p>
+        <div class="near" id="f-near"></div>
+      </div>
+      <div class="field full">
+        <span>ZERO WASTE (CENTANG YANG BENAR)</span>
+        <div class="ecogrid" id="f-eco"></div>
+      </div>
       <div class="field full">
         <span>FOTO</span>
         <div class="photos" id="f-photos"></div>
@@ -370,6 +448,34 @@ const CAT = Object.fromEntries(CATS.map(([k,l,c]) => [k,{label:l,color:c}]));
 const PRICES = ['—','< Rp25rb','Rp25–50rb','Rp50–100rb','Rp100–200rb','> Rp200rb'];
 const AGAIN = [['','—'],['wajib','Wajib balik lagi'],['boleh','Boleh lagi'],['cukup','Sekali cukup']];
 const KINDS = [['resto','Foto tempat'],['menu','Foto menu'],['lain','Foto lainnya']];
+const MODES = [
+  ['krl','KRL Commuter Line','KRL','#E4402F'],['mrt','MRT','MRT','#1E64C8'],['lrt','LRT','LRT','#8C55D8'],
+  ['tj','Transjakarta','TJ','#2F8FE0'],['mikro','Mikrotrans / JakLingko','JAK','#3FA34D'],['kereta','Kereta jarak jauh / Whoosh','KA','#B8860B'],
+  ['bus','Bus kota / Trans Metro Pasundan','BUS','#E07A1F'],['angkot','Angkot','ANG','#D9478C'],['ojol','Ojek (sambungan terakhir)','OJK','#6E7BA8'],
+  ['jalan','Jalan kaki','JLN','#4E5A8C'],['sepeda','Sepeda','SPD','#C9A400']
+];
+const MODE = Object.fromEntries(MODES.map(([k,l,s,c])=>[k,{label:l,short:s,color:c}]));
+const STOP_MODE = {krl:'krl',mrt:'mrt',lrt:'lrt',tj:'tj',bus:'bus'};
+const STOP_LABEL = {krl:'Stasiun',mrt:'MRT',lrt:'LRT',tj:'Halte TJ',bus:'Halte/terminal'};
+const ECO = [
+  ['wadah','Boleh bawa wadah / tumbler sendiri'],['piring','Makan di tempat pakai piring & gelas cuci-ulang'],
+  ['sedotan','Tanpa sedotan plastik'],['airminum','Ada isi ulang air minum'],['styro','Tanpa styrofoam'],
+  ['kemasan','Bungkus pakai kertas/daun/besek, bukan plastik'],['sisa','Porsi bisa diatur, sisa makanan sedikit'],['parkirsepeda','Ada parkir sepeda']
+];
+const ecoScore = p => ECO.reduce((n,[k])=>n+(p.eco&&p.eco[k]?1:0),0);
+function leaves(n){ return h('span',{class:'leaves','aria-label':`Skor hijau ${n} dari ${ECO.length}`},[...Array(ECO.length)].map((_,i)=>h('span',{class:i<n?'':'off'}))); }
+const modeChip = m => { const x=MODE[m]||MODE.jalan; return h('span',{class:'mode',style:`background:${x.color}`,title:x.label,text:x.short}); };
+const M_PER_UNIT = c => 111320/c.k;
+function nearestStops(cityKey, lat, lng){
+  const d=dataCache[cityKey]; const stops=d&&d.layers&&d.layers.stops; if(!stops) return [];
+  const c=CITIES[cityKey]; const [X,Y]=proj(c,lng,lat); const mpu=M_PER_UNIT(c);
+  const withD=stops.map(s=>({x:s[0],y:s[1],type:s[2],name:s[3],m:Math.hypot(s[0]-X,s[1]-Y)*mpu}));
+  const rail=withD.filter(s=>s.type==='krl'||s.type==='mrt'||s.type==='lrt').sort((a,b)=>a.m-b.m).slice(0,2);
+  const bus=withD.filter(s=>s.type==='tj'||s.type==='bus').sort((a,b)=>a.m-b.m).slice(0,3);
+  return [...rail,...bus].filter(s=>s.m<3000).sort((a,b)=>a.m-b.m);
+}
+const fmtM = m => m<1000 ? `${Math.round(m/10)*10} m` : `${(m/1000).toFixed(1)} km`;
+const walkMin = m => Math.max(1,Math.round(m*1.3/75));
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -629,13 +735,25 @@ function buildMap(){
     const fallback=()=>city==='jakarta'?jakartaWorld(c):bandungWorld(c);
     (async()=>{
       let body, opts;
-      try{ const data=await loadData(key); body=realWorld(key,c,data); opts={sc:2,flood:key==='jakarta'?[[106.75,-6.07],[106.83,-6.07],[106.95,-6.07],[106.88,-6.06]]:null}; }
+      try{ const data=await loadData(key); body=realWorld(key,c,data); if(seq===buildSeq) addStations(data); opts={sc:2,flood:key==='jakarta'?[[106.75,-6.07],[106.83,-6.07],[106.95,-6.07],[106.88,-6.06]]:null}; }
       catch(e){ body=fallback(); opts={sc:4}; } // hand-drawn map if the data file can't be read
       try{ const url=await pixelate(key, body, W, H, opts);
         show(`<image href="${url}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" style="image-rendering:pixelated;image-rendering:crisp-edges"/>`); }
       catch(e){ show(body); } // vector art if the browser refuses to rasterise
     })();
   }
+}
+function addStations(data){
+  const st=(data.layers&&data.layers.stops)||[];
+  for (const [X,Y,type,name] of st){
+    if (type!=='krl'&&type!=='mrt'&&type!=='lrt') continue;
+    const col=(MODE[type]||MODE.krl).color;
+    const g=sv('g',{class:'lbl minor'});
+    g.innerHTML=`<g shape-rendering="crispEdges"><rect x="-6" y="-6" width="12" height="12" fill="#fff"/><rect x="-4" y="-4" width="8" height="8" fill="${col}"/></g>`;
+    const t=sv('text',{x:0,y:20,'text-anchor':'middle',text:name}); g.append(t);
+    ovG.insertBefore(g, ovG.firstChild); ovItems.push({el:g,X,Y,tier:'st',text:t});
+  }
+  updateOverlay();
 }
 function measure(){ const r=svg.getBoundingClientRect(); if(r.width&&r.height) u=Math.max(W/r.width,H/r.height); }
 function clampV(){ const v=view[city]; v.s=Math.min(8,Math.max(1,v.s)); v.tx=Math.min(0,Math.max(W-W*v.s,v.tx)); v.ty=Math.min(0,Math.max(H-H*v.s,v.ty)); }
@@ -645,6 +763,7 @@ function updateOverlay(){
   for (const it of ovItems){
     const x=v.tx+v.s*it.X, y=v.ty+v.s*it.Y; let show=true;
     if (it.tier===2 && eff<1.05) show=false; if (it.tier===0 && eff>2.2) show=false;
+    if (it.tier==='st'){ if (eff<1.2) show=false; else it.text.style.display = eff>=2.6 ? '' : 'none'; }
     if (x<10||x>W-10||y<10||y>H-10) show=false;
     it.el.style.display=show?'':'none';
     if (show) it.el.setAttribute('transform',`translate(${f1(x)} ${f1(y)}) scale(${u})`);
@@ -692,7 +811,7 @@ new ResizeObserver(()=>{ measure(); updateOverlay(); }).observe(svg);
 let sb=null, session=null, me=null, isAdmin=false, places=[], selected=null;
 const names={};
 const uid = () => session ? session.user.id : null;
-const filters={q:'',status:'all',cat:'',sort:'new'};
+const filters={q:'',status:'all',cat:'',sort:'new',eco:''};
 let numbering={};
 
 function computeNumbers(){
@@ -703,7 +822,8 @@ function computeNumbers(){
 }
 function visible(){
   const q=filters.q.trim().toLowerCase();
-  let arr=places.filter(p=>p.city===city && (filters.status==='all'||p.status===filters.status) && (!filters.cat||p.cat===filters.cat)
+  const ecoOk=p=> !filters.eco || (filters.eco==='wadah'&&p.eco&&p.eco.wadah) || (filters.eco==='transit'&&p.transit&&p.transit.length) || (filters.eco==='green'&&ecoScore(p)>=4);
+  let arr=places.filter(p=>p.city===city && ecoOk(p) && (filters.status==='all'||p.status===filters.status) && (!filters.cat||p.cat===filters.cat)
     && (!q || [p.name,p.area,p.dishes,p.notes,p.tips].some(t=>(t||'').toLowerCase().includes(q))));
   if (filters.sort==='rating') arr.sort((a,b)=>(b.rating||0)-(a.rating||0)||(b.createdAt||0)-(a.createdAt||0));
   else if (filters.sort==='name') arr.sort((a,b)=>(a.name||'').localeCompare(b.name||'','id'));
@@ -717,7 +837,10 @@ const photoUrl = path => (sb && PHOTO_RE.test(path)) ? sb.storage.from('photos')
 function toClient(r){
   return {id:r.id, name:r.name, status:r.status, cat:r.cat, area:r.area||'', gmaps:r.gmaps||'', lat:r.lat, lng:r.lng, city:r.city,
     locSrc:r.loc_src, date:r.visit_date||'', rating:r.rating||0, price:r.price||0, again:r.again||'', dishes:r.dishes||'', notes:r.notes||'',
-    tips:r.tips||'', photos:Array.isArray(r.photos)?r.photos.filter(p=>p&&PHOTO_RE.test(p.id)):[], createdBy:r.user_id, createdAt:Date.parse(r.created_at)||0};
+    tips:r.tips||'', hours:r.hours||'',
+    transit:Array.isArray(r.transit)?r.transit.filter(s=>s&&typeof s==='object').map(s=>({m:MODE[s.m]?s.m:'jalan',line:String(s.line||'').slice(0,60),from:String(s.from||'').slice(0,60),to:String(s.to||'').slice(0,60)})).slice(0,8):[],
+    eco:(r.eco&&typeof r.eco==='object'&&!Array.isArray(r.eco))?Object.fromEntries(ECO.map(([k])=>[k,r.eco[k]===true])):{},
+    photos:Array.isArray(r.photos)?r.photos.filter(p=>p&&PHOTO_RE.test(p.id)):[], createdBy:r.user_id, createdAt:Date.parse(r.created_at)||0};
 }
 
 function renderPins(){
@@ -731,7 +854,8 @@ function renderPins(){
     const g=sv('g',{class:'pin'+(sel?' sel':''),'data-pin':p.id,tabindex:'0',role:'button','aria-label':`${p.name}, ${catOf(p).label}`});
     g.append(sv('rect',{x:-8,y:-2,width:16,height:4,fill:'#000',opacity:.35}));
     const bob=sv('g',{class:'bob'});
-    bob.innerHTML=`<g shape-rendering="crispEdges">${sprite(SPR.pin,{K:C.ink,C:col,W:wish?C.ink:C.white},2,-13,-28)}</g>`;
+    const green=ecoScore(p)>=4;
+    bob.innerHTML=`<g shape-rendering="crispEdges">${sprite(SPR.pin,{K:green?'#1F8A2E':C.ink,C:col,W:wish?C.ink:C.white},2,-13,-28)}${green?sprite([".G.","GGG",".G."],{G:'#5EC04A'},3,8,-34):''}</g>`;
     bob.append(sv('text',{class:'num',x:0,y:-14,fill:wish?C.gold:C.ink,text:wish?'?':pad(numbering[p.id]||0)}));
     g.append(bob);
     pinG.append(g); pinItems.push({el:g,X,Y,sel});
@@ -744,6 +868,9 @@ function renderCounts(){
   $('#c-wish').textContent=pad(places.filter(p=>p.status==='wish').length,3);
   $('#n-jakarta').textContent=places.filter(p=>p.city==='jakarta').length;
   $('#n-bandung').textContent=places.filter(p=>p.city==='bandung').length;
+  $('#s-wadah').textContent=places.filter(p=>p.eco&&p.eco.wadah).length;
+  $('#s-transit').textContent=places.filter(p=>p.transit&&p.transit.length).length;
+  $('#s-green').textContent=places.filter(p=>ecoScore(p)>=4).length;
 }
 function renderList(){
   const list=$('#list'); list.textContent='';
@@ -765,7 +892,9 @@ function renderList(){
       h('span',{style:'min-width:0'},
         h('h3',{},p.name||'Tanpa nama', wish?h('span',{class:'chip',text:'MISI'}):null),
         h('p',{class:'meta',text:meta}),
-        (!wish && p.rating) || p.price ? h('p',{class:'meta'}, !wish && p.rating ? hearts(p.rating) : null, p.price?h('span',{class:'coins',style:'margin-left:8px',text:coins(p.price)}):null) : null),
+        (!wish && p.rating) || p.price ? h('p',{class:'meta'}, !wish && p.rating ? hearts(p.rating) : null, p.price?h('span',{class:'coins',style:'margin-left:8px',text:coins(p.price)}):null) : null,
+        ecoScore(p) || (p.transit&&p.transit.length) ? h('p',{class:'meta'}, ecoScore(p)?leaves(ecoScore(p)):null,
+          p.transit&&p.transit.length ? h('span',{style:'margin-left:8px;display:inline-flex;gap:4px;vertical-align:2px'},[...new Set(p.transit.map(s=>s.m))].slice(0,4).map(modeChip)) : null) : null),
       first ? h('img',{class:'thumb',src:photoUrl(first.id),alt:'',loading:'lazy',onerror:e=>e.target.remove()}) : h('span'));
     list.append(h('li',{},btn));
   }
@@ -785,6 +914,7 @@ $('#seg-status').addEventListener('click',e=>{ const b=e.target.closest('button'
   $('#seg-status').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b))); renderList(); renderPins(); });
 const fltCat=$('#flt-cat'); CATS.forEach(([k,l])=>fltCat.append(h('option',{value:k,text:l})));
 fltCat.onchange=()=>{ filters.cat=fltCat.value; renderList(); renderPins(); };
+$('#flt-eco').onchange=e=>{ filters.eco=e.target.value; renderList(); renderPins(); };
 $('#flt-sort').onchange=e=>{ filters.sort=e.target.value; renderList(); };
 
 /* ---------- placing ---------- */
@@ -827,7 +957,9 @@ function fillDetail(id){
   if(!wish && p.rating) facts.push(['NILAI',hearts(p.rating)]);
   if(p.price) facts.push(['HARGA / ORANG',h('span',{},h('span',{class:'coins',text:coins(p.price)+' '}),PRICES[p.price])]);
   if(!wish && p.again) facts.push(['BALIK LAGI?',(AGAIN.find(a=>a[0]===p.again)||['',''])[1]]);
-  facts.push(['LOKASI', p.locSrc==='link'?'✔ Akurat (Google Maps)':'≈ Perkiraan (dari peta)']);
+  if(p.hours) facts.push(['JAM BUKA',p.hours]);
+  facts.push(['SKOR HIJAU',h('span',{},leaves(ecoScore(p)),' '+ecoScore(p)+'/'+ECO.length)]);
+  facts.push(['LOKASI', p.locSrc==='link'?'Akurat (Google Maps)':'Perkiraan (dari peta)']);
   if(facts.length) sh.append(h('dl',{class:'facts'},facts.map(([k,v])=>h('div',{},h('dt',{text:k}),h('dd',{},v)))));
   const photos=p.photos||[];
   for (const [kind,label] of KINDS){
@@ -838,6 +970,43 @@ function fillDetail(id){
   if(p.dishes) sh.append(h('div',{class:'sec'},h('h4',{text:wish?'MENU YANG MAU DICOBA':'YANG DIPESAN'}),h('p',{class:'prose',text:p.dishes})));
   if(!wish && p.notes) sh.append(h('div',{class:'sec'},h('h4',{text:'CERITA & KESAN'}),h('p',{class:'prose',text:p.notes})));
   if(p.tips) sh.append(h('div',{class:'sec'},h('h4',{text:'TIPS'}),h('p',{class:'prose',text:p.tips})));
+  // AKSES: contributor's route, nearest stops from OpenStreetMap, and Google Maps directions as the fallback
+  const akses=h('div',{class:'sec'},h('h4',{text:'AKSES NAIK TRANSUM'}));
+  if (p.transit && p.transit.length){
+    const ol=h('ol',{class:'route'});
+    p.transit.forEach((s,i)=>{
+      if (i===0 || s.from) ol.append(h('li',{},h('span',{class:'node'}), s.from || '(titik awal)'));
+      const ride=h('div',{class:'ride'},modeChip(s.m),MODE[s.m]?.label||'', s.line?h('span',{text:'· '+s.line}):null);
+      ol.lastChild && ol.lastChild.append(ride);
+      ol.append(h('li',{},h('span',{class:'node'}), s.to || '(turun)'));
+    });
+    const last=p.transit[p.transit.length-1];
+    const d=dataCache[p.city]; const st=d&&d.layers&&d.layers.stops;
+    const match=st && last.to ? st.find(s=>s[3].toLowerCase()===last.to.toLowerCase().replace(/^(halte|stasiun|st\.)\s+/i,'')) || st.find(s=>last.to.toLowerCase().includes(s[3].toLowerCase())&&s[3].length>4) : null;
+    const endTxt=p.name;
+    const endLi=h('li',{class:'end'},h('span',{class:'node'}),endTxt);
+    if (match){ const c=CITIES[p.city]; const [X,Y]=proj(c,p.lng,p.lat); const m=Math.hypot(match[0]-X,match[1]-Y)*M_PER_UNIT(c);
+      if (m<3000) ol.lastChild.append(h('div',{class:'ride'},modeChip('jalan'),`Jalan kaki ±${walkMin(m)} menit (${fmtM(m)} garis lurus)`)); }
+    ol.append(endLi); akses.append(ol);
+  } else {
+    akses.append(h('p',{class:'note',text:'Belum ada rute dari kontributor. Buka rute transum dari Google Maps di bawah, lalu bantu isi lewat EDIT kalau ini tempatmu.'}));
+  }
+  const near=nearestStops(p.city,p.lat,p.lng);
+  if (near.length){
+    akses.append(h('p',{class:'note',style:'margin-top:10px',text:'Stasiun & halte terdekat (garis lurus, data OpenStreetMap):'}),
+      h('div',{class:'near'},near.map(s=>h('span',{class:'chipnear'},modeChip(STOP_MODE[s.type]||'bus'),`${s.name} · ${fmtM(s.m)}`))));
+  }
+  const dest=`${p.lat},${p.lng}`;
+  akses.append(h('div',{class:'linkrow'},
+    h('a',{class:'btn small yellow',href:`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=transit`,target:'_blank',rel:'noopener noreferrer'},'▶ RUTE TRANSUM'),
+    h('a',{class:'btn small',href:`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=walking`,target:'_blank',rel:'noopener noreferrer'},'▶ JALAN KAKI'),
+    h('a',{class:'btn small',href:`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=bicycling`,target:'_blank',rel:'noopener noreferrer'},'▶ SEPEDA')),
+    h('p',{class:'note',style:'margin-top:6px',text:'Google Maps menghitung rute dari lokasimu saat ini.'}));
+  sh.append(akses);
+  // ZERO WASTE
+  sh.append(h('div',{class:'sec'},h('h4',{text:'ZERO WASTE'}),
+    ecoScore(p) ? h('ul',{class:'ecolist'},ECO.map(([k,l])=>h('li',{class:p.eco[k]?'':'no',text:l})))
+      : h('p',{class:'note',text:'Belum ada info zero waste. Kalau kamu ke sini, cek apakah boleh bawa wadah sendiri lalu bantu isi.'})));
   const gm=(p.gmaps&&/^https:\/\//i.test(p.gmaps))?p.gmaps:`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
   sh.append(h('div',{class:'sec'},h('a',{class:'ext',href:gm,target:'_blank',rel:'noopener noreferrer',text:'▶ BUKA DI GOOGLE MAPS'})));
   const by=h('p',{class:'byline',text:'Ditandai '+(p.createdAt?new Date(p.createdAt).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'')}); sh.append(by);
@@ -901,7 +1070,10 @@ function openForm(p, at){
   const today=new Date(); const iso=`${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
   form={id:p?p.id:null, orig:p||null, lat:p?p.lat:at.lat, lng:p?p.lng:at.lng, rating:p?(p.rating||0):0, status:p?(p.status||'done'):'done',
         existing:p?[...(p.photos||[])]:[], removed:[], pending:{resto:[],menu:[],lain:[]},
-        src:p?(p.locSrc||'map'):(at.lat!=null?'map':null)};
+        src:p?(p.locSrc||'map'):(at.lat!=null?'map':null),
+        transit:p?p.transit.map(s=>({...s})):[], eco:p?{...p.eco}:{}};
+  $('#f-hours').value=p?.hours||'';
+  renderSteps(); renderEco();
   $('#f-title').textContent=p?'EDIT CATATAN':'TANDAI TEMPAT BARU';
   $('#f-name').value=p?.name||''; fCat.value=p?.cat||'sunda'; $('#f-area').value=p?.area||''; $('#f-gmaps').value=p?.gmaps||'';
   $('#f-date').value=p?(p.date||''):iso; fPrice.value=String(p?.price||0); fAgain.value=p?.again||'';
@@ -915,6 +1087,39 @@ function updateCoord(){
   if (form.lat==null){ $('#f-coord-text').textContent='Belum ada titik. Tempel link di atas.'; box.classList.remove('bad'); return; }
   box.classList.toggle('bad',!k);
   $('#f-coord-text').textContent=k?`${CITIES[k].name} · ${form.lat.toFixed(5)}, ${form.lng.toFixed(5)} · ${form.src==='link'?'✔ akurat':'≈ perkiraan'}`:`${form.lat.toFixed(4)}, ${form.lng.toFixed(4)} di luar peta Jakarta & Bandung`;
+  renderNear();
+}
+function renderSteps(){
+  const box=$('#f-steps'); box.textContent='';
+  form.transit.forEach((s,i)=>{
+    const sel=h('select',{id:`f-step-${i}-m`,'aria-label':`Moda langkah ${i+1}`,onchange:e=>s.m=e.target.value},MODES.map(([k,l])=>h('option',{value:k,text:l})));
+    sel.value=s.m;
+    const inp=(key,ph,cls)=>{ const el=h('input',{type:'text',id:`f-step-${i}-${key}`,maxlength:'60',placeholder:ph,class:cls||null,'aria-label':ph,oninput:e=>s[key]=e.target.value}); el.value=s[key]||''; return el; };
+    box.append(h('div',{class:'step'},
+      sel, inp('line','Jalur, mis. 12A / Bogor–Jakarta Kota'),
+      h('button',{type:'button',class:'x','aria-label':`Hapus langkah ${i+1}`,text:'×',onclick:()=>{ form.transit.splice(i,1); renderSteps(); }}),
+      inp('from','Naik di, mis. St. Manggarai'), inp('to','Turun di, mis. Halte Muara Angke','wide')));
+  });
+  $('#f-step-add').hidden=form.transit.length>=8;
+}
+$('#f-step-add').onclick=()=>{ const prev=form.transit[form.transit.length-1]; form.transit.push({m:'tj',line:'',from:prev?prev.to:'',to:''}); renderSteps(); };
+function renderEco(){
+  const box=$('#f-eco'); box.textContent='';
+  ECO.forEach(([k,l])=>{ const cb=h('input',{type:'checkbox',id:'f-eco-'+k,onchange:e=>form.eco[k]=e.target.checked}); cb.checked=!!form.eco[k];
+    box.append(h('label',{for:'f-eco-'+k},cb,l)); });
+}
+async function renderNear(){
+  const box=$('#f-near'), note=$('#f-near-note'); box.textContent=''; note.textContent='';
+  if(!form||form.lat==null) return; const k=cityOf(form.lat,form.lng); if(!k) return;
+  try{ await loadData(k); }catch(e){ return; }
+  if(!form) return;
+  const near=nearestStops(k,form.lat,form.lng); if(!near.length) return;
+  note.textContent='Halte & stasiun terdekat (garis lurus). Ketuk untuk dipakai sebagai tempat turun:';
+  near.forEach(s=>box.append(h('button',{type:'button',onclick:()=>{
+    const nm=(s.type==='krl'?'St. ':s.type==='tj'?'Halte ':'')+s.name; const last=form.transit[form.transit.length-1];
+    if(last && !last.to) last.to=nm; else form.transit.push({m:STOP_MODE[s.type]||'bus',line:'',from:last?last.to:'',to:nm});
+    renderSteps();
+  }},modeChip(STOP_MODE[s.type]||'bus'),`${s.name} · ${fmtM(s.m)}`)));
 }
 const GM_HELP='Buka tempatnya di Google Maps, salin link dari address bar (yang berisi @-6.xxx,106.xxx), lalu tempel di sini.';
 $('#f-pick').onclick=()=>{ $('#form-ov').hidden=true; const k=cityOf(form.lat,form.lng); if(k&&k!==city) setCity(k); startPlacing('form'); };
@@ -982,7 +1187,11 @@ $('#f-save').onclick=async()=>{
     const row={
       name, status:form.status, cat:fCat.value, area:$('#f-area').value.trim(), gmaps:/^https:\/\//i.test(gm)?gm:'',
       lat:form.lat, lng:form.lng, city:k, loc_src:form.src||'map', visit_date:$('#f-date').value||null, rating:form.rating||0, price:+fPrice.value||0, again:fAgain.value||'',
-      dishes:$('#f-dishes').value.trim(), notes:$('#f-notes').value.trim(), tips:$('#f-tips').value.trim(), photos
+      dishes:$('#f-dishes').value.trim(), notes:$('#f-notes').value.trim(), tips:$('#f-tips').value.trim(), photos,
+      hours:$('#f-hours').value.trim(),
+      transit:form.transit.map(s=>({m:s.m,line:(s.line||'').trim().slice(0,60),from:(s.from||'').trim().slice(0,60),to:(s.to||'').trim().slice(0,60)}))
+        .filter(s=>s.line||s.from||s.to).slice(0,8),
+      eco:Object.fromEntries(ECO.filter(([k])=>form.eco[k]).map(([k])=>[k,true]))
     };
     let id=form.id;
     if(form.id){

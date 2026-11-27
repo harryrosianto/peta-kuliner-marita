@@ -6,6 +6,13 @@ Peta kuliner bergaya game retro 8-bit. Siapa saja bisa melihat peta; orang yang 
 - **Data, foto, login:** [Supabase](https://supabase.com) (paket gratis cukup untuk mulai).
 - **Data peta:** © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL), sudah disederhanakan di `mapdata/`.
 
+## Fitur
+
+- **Kartu tempat:** foto tempat & menu, rekomendasi menu, jam buka, perkiraan harga, nilai hati, cerita, tips.
+- **Akses naik transum:** kontributor bisa menulis rute langkah demi langkah (KRL, MRT, LRT, Transjakarta, JakLingko, angkot, bus, jalan kaki, sepeda). Halte dan stasiun terdekat diusulkan otomatis dari data OpenStreetMap. Kalau rute belum diisi, pengunjung tetap bisa membuka rute transum, jalan kaki, atau sepeda dari Google Maps (dihitung dari lokasi mereka saat itu).
+- **Misi Hijau (zero waste):** checklist per tempat (boleh bawa wadah/tumbler, piring cuci-ulang, tanpa sedotan plastik, isi ulang air minum, tanpa styrofoam, kemasan ramah lingkungan, porsi bisa diatur, parkir sepeda) yang menjadi skor hijau. Tempat dengan skor 4+ ditandai daun di peta, dan daftar bisa disaring.
+- **Peta:** gaya game retro 8-bit dari data OpenStreetMap, lengkap dengan stasiun KRL/MRT/LRT saat di-zoom.
+
 ## Aturan keamanan yang sudah dipasang
 
 | Siapa | Bisa apa |
@@ -22,6 +29,7 @@ Batasan lain: maks. 30 tempat baru per orang per hari, foto maks. 5 MB (JPG/PNG/
 ### 1. Buat proyek Supabase
 1. Daftar di supabase.com → **New project**. Catat password database-nya di tempat aman.
 2. Buka **SQL Editor → New query**, tempel seluruh isi [`supabase/schema.sql`](supabase/schema.sql), lalu **Run**.
+   File ini aman dijalankan ulang. Setiap kali `schema.sql` berubah (misalnya ada kolom baru), cukup jalankan lagi; data yang sudah ada tidak hilang.
 
 ### 2. Atur login email
 1. **Authentication → Sign In / Providers**: pastikan **Email** aktif.
@@ -70,4 +78,6 @@ Lalu buka `http://localhost:8766/`. Halaman harus dibuka lewat server seperti in
 
 ## Catatan
 - Semua foto dan nama panggilan bisa dilihat publik. Ingatkan pengguna untuk tidak mengunggah wajah orang lain atau data pribadi.
-- Data peta adalah potongan OpenStreetMap per November 2026; jalan baru tidak muncul otomatis.
+- Data peta, stasiun, dan halte adalah potongan OpenStreetMap per November 2026; jalan atau halte baru tidak muncul otomatis.
+- Jarak ke halte dihitung garis lurus, jadi jarak jalan kaki sebenarnya biasanya sedikit lebih jauh.
+- Rute otomatis langsung di dalam situs (tanpa membuka Google Maps) butuh Google Routes API berbayar dengan kunci yang disimpan di server, jadi sengaja tidak dipakai.
