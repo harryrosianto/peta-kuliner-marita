@@ -245,7 +245,50 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .list li .stamp::after{content:"no.";position:absolute;top:-9px;left:-6px;font-family:var(--f-hand);font-weight:700;font-size:1rem;color:var(--fg);transform:rotate(-12deg)}
 .empty .px{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
 @media (max-width:700px){.deco.hide-sm{display:none}.mast h1 .deco{right:-6px!important;top:-28px!important}}
-@media (prefers-reduced-motion:reduce){.wiggle{animation:none}}</style>
+@media (prefers-reduced-motion:reduce){.wiggle{animation:none}}
+
+/* ===== campaign poster (hero) ===== */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;
+  padding:clamp(22px,4vw,44px);margin-bottom:0;background:#FFFDF8}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .blob{position:absolute;mix-blend-mode:multiply;opacity:.55;pointer-events:none;height:auto}
+.halftone{position:absolute;left:38%;top:-10%;width:42%;height:120%;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(#C9B8F0 2.2px, transparent 2.6px);background-size:12px 12px;
+  -webkit-mask-image:radial-gradient(closest-side, #000 30%, transparent 100%);mask-image:radial-gradient(closest-side, #000 30%, transparent 100%)}
+.hero-copy{position:relative;z-index:2;min-width:0}
+.eyebrow{font-family:var(--f-pixel);font-size:.55rem;letter-spacing:.12em;color:var(--fg-soft);margin:0 0 16px;line-height:1.6}
+.headline{margin:0;font-family:var(--f-pixel);font-weight:400;font-size:clamp(1.55rem,5.2vw,3.7rem);line-height:1.25;letter-spacing:.01em;text-wrap:balance}
+.headline span{display:block}
+.headline .l1{color:#FFFDF8;-webkit-text-stroke:2px var(--fg);text-shadow:6px 6px 0 var(--yellow)}
+.headline .l2{color:var(--pink);text-shadow:-4px 3px 0 rgba(169,210,245,.95),3px 3px 0 var(--fg)}
+.headline .circled{display:inline;position:relative;color:var(--fg);text-shadow:none}
+.headline .circled::after{content:"";position:absolute;left:-18%;top:-34%;width:136%;height:168%;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 70' preserveAspectRatio='none'><path d='M14 38 C10 14 50 4 80 8 C110 12 118 34 104 50 C88 66 34 68 16 52 C8 44 12 30 30 22' fill='none' stroke='%23E2537F' stroke-width='3.5' stroke-linecap='round'/></svg>") center/100% 100% no-repeat}
+.lede{font-size:1.1rem;max-width:52ch;margin:18px 0 0}
+.note{position:relative;margin:24px 0 0;display:inline-block;max-width:420px;background:#FFF1A8;padding:18px 20px 14px;transform:rotate(-2.5deg);
+  box-shadow:4px 6px 0 rgba(91,78,126,.18);clip-path:polygon(0 3%,4% 0,30% 2%,60% 0,100% 2%,99% 40%,100% 97%,70% 100%,35% 98%,2% 100%,0 60%)}
+.note blockquote{margin:0;font-family:var(--f-hand);font-weight:700;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.05;color:var(--fg)}
+.note figcaption{margin-top:8px;font-family:var(--f-term);font-size:1.1rem;color:var(--fg-soft)}
+.collage{position:relative;z-index:2;min-height:300px}
+@media (max-width:860px){.collage{min-height:230px}}
+.collage .px,.collage .scrawl,.collage .doodle{position:absolute}
+.c-duck{left:6%;top:8%;rotate:-8deg}
+.c-tumbler{right:12%;top:2%;rotate:9deg}
+.c-train{left:18%;bottom:4%;rotate:4deg}
+.c-bowl{right:4%;bottom:16%;rotate:-6deg}
+.scrawl{font-family:var(--f-hand);font-weight:700;font-size:1.6rem;line-height:1;color:var(--fg);display:flex;align-items:flex-start;gap:2px;transform:rotate(-6deg)}
+.s-tumbler{right:30%;top:6%}
+.s-train{left:56%;bottom:30%;align-items:flex-end}
+.d-star{left:44%;top:0;rotate:14deg}
+.d-spark{left:2%;bottom:6%}
+@media (max-width:860px){.c-duck svg{width:104px;height:auto}.c-train svg{width:88px;height:auto}.d-star{display:none}.c-duck{left:2%;top:4%}.c-tumbler{right:6%}.s-tumbler{right:24%}.c-train{left:4%;bottom:2%}.s-train{left:auto;right:30%;bottom:26%}}
+.ticker{overflow:hidden;border:3px solid var(--line);border-top:none;background:var(--yellow);margin-bottom:26px;box-shadow:6px 6px 0 var(--shadow)}
+.ticker-track{display:flex;align-items:center;gap:18px;width:max-content;padding:9px 0;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--f-pixel);font-size:.62rem;letter-spacing:.06em;white-space:nowrap}
+.ticker i{display:inline-block;width:10px;height:10px;background:var(--pink);rotate:45deg;border:2px solid var(--line)}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}</style>
 
 <div class="wrap">
   <header class="mast">
@@ -254,7 +297,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
       <div>
         <h1 style="position:relative;display:inline-block">PETA KULINER<span class="deco wiggle" style="right:-34px;top:-20px" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 40 40"><path d="M20 3 L24.5 15.5 L37.5 15.8 L27 23.8 L30.8 36.5 L20 29 L9.2 36.5 L13 23.8 L2.5 15.8 L15.5 15.5 Z" fill="#FFD97A" stroke="#5B4E7E" stroke-width="2.5" stroke-linejoin="round"/></svg></span><span class="deco hide-sm" style="right:-64px;top:20px" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z" fill="#A9D2F5" stroke="#5B4E7E" stroke-width="2.5" stroke-linejoin="round"/></svg></span></h1>
         <p class="sub">Jakarta &amp; Bandung · <b id="c-all">0</b> tempat makan enak</p>
-        <p class="hand">makan enak, sampahnya nol ya!</p>
       </div>
     </div>
     <!-- hand-drawn doodles around the title -->
@@ -265,6 +307,41 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
       <button class="btn small ghost" id="logout-btn" type="button" hidden>KELUAR</button>
     </div>
   </header>
+
+  <!-- campaign poster -->
+  <section class="hero box" aria-labelledby="hero-title">
+    <svg class="blob" style="left:-60px;top:-50px;width:340px" viewBox="0 0 200 180" aria-hidden="true"><path d="M40 20 C80 -10 150 10 175 50 C200 95 170 150 115 165 C60 180 10 150 5 100 C0 60 15 35 40 20Z" fill="#F7A9C4"/></svg>
+    <svg class="blob" style="right:18%;bottom:-70px;width:300px" viewBox="0 0 200 160" aria-hidden="true"><path d="M30 40 C60 0 140 5 180 35 C210 60 190 130 130 150 C80 165 20 140 8 100 C0 75 10 55 30 40Z" fill="#A9D2F5"/></svg>
+    <svg class="blob" style="right:-40px;top:-30px;width:260px" viewBox="0 0 200 200" aria-hidden="true"><path d="M100 10 C150 10 190 45 190 100 C190 150 150 190 100 190 C55 190 15 160 12 110 C10 55 50 10 100 10Z" fill="#FFD97A"/></svg>
+    <div class="halftone" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">KAMPANYE · MAKAN ENAK, BUMI SEHAT</p>
+      <h2 id="hero-title" class="headline"><span class="l1">EAT GOOD.</span><span class="l2">LEAVE <span class="circled">NO</span> TRACE.</span></h2>
+      <p class="lede">Ride the train, bring your own tumbler, skip the single-use. Pilih tempat makan yang bisa dijangkau transum dan ramah wadah sendiri.</p>
+      <figure class="note">
+        <span class="tape" style="left:34%;top:-12px;rotate:-6deg;width:70px" aria-hidden="true"></span>
+        <blockquote>“Ecology. Look it up. You're involved.”</blockquote>
+        <figcaption>— slogan billboard pertama Greenpeace (Ben Metcalfe)</figcaption>
+      </figure>
+    </div>
+
+    <div class="collage" aria-hidden="true">
+      <span class="px sticker c-duck" data-sprite="duck" data-px="9"></span>
+      <span class="px sticker c-tumbler wiggle" data-sprite="tumbler" data-px="6"></span>
+      <span class="px sticker c-train" data-sprite="train" data-px="5"></span>
+      <span class="px sticker c-bowl" data-sprite="bowl" data-px="5"></span>
+      <span class="scrawl s-tumbler">bring me!<svg width="46" height="34" viewBox="0 0 46 34"><path d="M4 4 C18 4 30 12 40 28" fill="none" stroke="#5B4E7E" stroke-width="2.5" stroke-linecap="round"/><path d="M31 26 L41 30 L42 19" fill="none" stroke="#5B4E7E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="scrawl s-train"><svg width="40" height="30" viewBox="0 0 40 30"><path d="M36 4 C24 6 12 14 6 26" fill="none" stroke="#5B4E7E" stroke-width="2.5" stroke-linecap="round"/><path d="M4 16 L5 27 L15 24" fill="none" stroke="#5B4E7E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>hop on!</span>
+      <svg class="doodle d-star" width="44" height="44" viewBox="0 0 40 40"><path d="M20 3 L24.5 15.5 L37.5 15.8 L27 23.8 L30.8 36.5 L20 29 L9.2 36.5 L13 23.8 L2.5 15.8 L15.5 15.5 Z" fill="#FFFFFF" stroke="#5B4E7E" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      <svg class="doodle d-spark" width="34" height="34" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z" fill="#A8E0C8" stroke="#5B4E7E" stroke-width="2.5" stroke-linejoin="round"/></svg>
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>BRING YOUR OWN TUMBLER</span><i></i><span>RIDE THE TRAIN</span><i></i><span>SAY NO TO STRAWS</span><i></i><span>FINISH YOUR PLATE</span><i></i><span>EAT GOOD. LEAVE NO TRACE.</span><i></i>
+    <span>BRING YOUR OWN TUMBLER</span><i></i><span>RIDE THE TRAIN</span><i></i><span>SAY NO TO STRAWS</span><i></i><span>FINISH YOUR PLATE</span><i></i><span>EAT GOOD. LEAVE NO TRACE.</span><i></i>
+  </div></div>
+  <p class="sr-only">Situs ini tidak berafiliasi dengan Greenpeace; kalimatnya dikutip sebagai inspirasi.</p>
 
   <main class="layout">
     <section class="mapcol" aria-label="Peta">
@@ -547,7 +624,12 @@ const SPRITES = {
     "LWWWGGGGWWWL","LWWWGGGGWWWL",".LLLGGGGLLL."]},
   bowl:{colors:{S:'#C9BFE0',L:'#5B4E7E',N:'#FFE08A',B:'#F7B5D6',K:'#4A3F66',M:'#E07B8F'},rows:[
     "...S....S.....","....S....S....","...S....S.....","LLLLLLLLLLLLLL","LNNNNNNNNNNNNL",".LBBBBBBBBBBL.",".LBBKBBBBKBBL.",
-    "..LBBBMMBBBL..","...LBBBBBBL...","....LLLLLL...."]}
+    "..LBBBMMBBBL..","...LBBBBBBL...","....LLLLLL...."]},
+  tumbler:{colors:{L:'#5B4E7E',M:'#F7A9C4',S:'#A8E0C8',W:'#FFFFFF',K:'#4A3F66'},rows:[
+    "..LLLL..",".LMMMML.",".LLLLLL.",".LSSSSL.",".LSWSSL.",".LSWSSL.",".LSSSSL.",".LSKSKL.",".LSSSSL.",".LSMMSL.",".LSSSSL.",".LLLLLL."]},
+  train:{colors:{L:'#5B4E7E',W:'#FFFFFF',S:'#A9D2F5',R:'#F59A9A',K:'#4A3F66'},rows:[
+    ".LLLLLLLLLLLLLLLLLL...","LWWWWWWWWWWWWWWWWWWL..","LWSSWSSWSSWSSWSSWSSWL.","LWSSWSSWSSWSSWSSWSSWWL","LWWWWWWWWWWWWWWWWWWWWL",
+    "LRRRRRRRRRRRRRRRRRRRRL","LWWWWWWWWWWWWWWWWWWWWL",".LLLLLLLLLLLLLLLLLLLL.","..LKL..LKL....LKL.LKL.","...L....L......L...L.."]}
 };
 function spriteSVG(name, px){
   const sp=SPRITES[name]; const w=sp.rows[0].length*px, hh=sp.rows.length*px;
