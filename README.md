@@ -1,6 +1,6 @@
 # Peta Kuliner — Jakarta & Bandung
 
-Peta kuliner bergaya game retro 8-bit. Siapa saja bisa melihat peta; orang yang masuk (login lewat link email) bisa menandai tempat makan, mengunggah foto, memberi nilai, dan melaporkan konten bermasalah.
+Peta kuliner bergaya game piksel retro dengan warna pastel lembut dan maskot bebek. Siapa saja bisa melihat peta; orang yang masuk (login lewat link email) bisa menandai tempat makan, mengunggah foto, memberi nilai, dan melaporkan konten bermasalah.
 
 - **Tampilan:** situs statis di GitHub Pages (`index.html`, `config.js`, `mapdata/`).
 - **Data, foto, login:** [Supabase](https://supabase.com) (paket gratis cukup untuk mulai).
@@ -10,8 +10,8 @@ Peta kuliner bergaya game retro 8-bit. Siapa saja bisa melihat peta; orang yang 
 
 - **Kartu tempat:** foto tempat & menu, rekomendasi menu, jam buka, perkiraan harga, nilai hati, cerita, tips.
 - **Akses naik transum:** kontributor bisa menulis rute langkah demi langkah (KRL, MRT, LRT, Transjakarta, JakLingko, angkot, bus, jalan kaki, sepeda). Halte dan stasiun terdekat diusulkan otomatis dari data OpenStreetMap. Kalau rute belum diisi, pengunjung tetap bisa membuka rute transum, jalan kaki, atau sepeda dari Google Maps (dihitung dari lokasi mereka saat itu).
-- **Misi Hijau (zero waste):** checklist per tempat (boleh bawa wadah/tumbler, piring cuci-ulang, tanpa sedotan plastik, isi ulang air minum, tanpa styrofoam, kemasan ramah lingkungan, porsi bisa diatur, parkir sepeda) yang menjadi skor hijau. Tempat dengan skor 4+ ditandai daun di peta, dan daftar bisa disaring.
-- **Peta:** gaya game retro 8-bit dari data OpenStreetMap, lengkap dengan stasiun KRL/MRT/LRT saat di-zoom.
+- **Ramah lingkungan (zero waste):** checklist per tempat (boleh bawa wadah/tumbler, piring cuci-ulang, tanpa sedotan plastik, isi ulang air minum, tanpa styrofoam, kemasan ramah lingkungan, porsi bisa diatur, parkir sepeda) yang menjadi skor hijau. Tempat dengan skor 4+ ditandai daun di peta, dan daftar bisa diurutkan dari yang paling hijau. Maskot bebek membagikan tips makan tanpa sampah sekali pakai.
+- **Peta:** gaya piksel pastel dari data OpenStreetMap, lengkap dengan stasiun KRL/MRT/LRT saat di-zoom.
 
 ## Aturan keamanan yang sudah dipasang
 
