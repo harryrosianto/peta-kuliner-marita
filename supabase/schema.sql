@@ -19,7 +19,7 @@ create table if not exists public.places (
   user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   name text not null check (char_length(name) between 1 and 120),
   status text not null default 'done' check (status in ('done','wish')),
-  cat text not null default 'lain' check (cat in ('sunda','betawi','padang','chinese','sate','soto','kopi','jajanan','manis','seafood','jepang','lain')),
+  cat text not null default 'lain' check (cat in ('sunda','betawi','padang','chinese','sate','soto','kopi','jajanan','manis','seafood','jepang','comfort','lain')),
   area text not null default '' check (char_length(area) <= 160),
   gmaps text not null default '' check (gmaps = '' or (gmaps ~ '^https://' and char_length(gmaps) <= 2000)),
   lat double precision not null,
@@ -49,6 +49,11 @@ alter table public.places add column if not exists transit jsonb not null defaul
   check (jsonb_typeof(transit) = 'array' and jsonb_array_length(transit) <= 8 and octet_length(transit::text) <= 4000);
 alter table public.places add column if not exists eco jsonb not null default '{}'::jsonb
   check (jsonb_typeof(eco) = 'object' and octet_length(eco::text) <= 600);
+
+-- Daftar kategori yang boleh dipakai. Ditulis ulang di sini supaya proyek lama ikut mendapat kategori baru.
+alter table public.places drop constraint if exists places_cat_check;
+alter table public.places add constraint places_cat_check
+  check (cat in ('sunda','betawi','padang','chinese','sate','soto','kopi','jajanan','manis','seafood','jepang','comfort','lain'));
 
 create index if not exists places_user_idx on public.places(user_id);
 create index if not exists places_created_idx on public.places(created_at);
