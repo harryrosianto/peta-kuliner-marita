@@ -11,8 +11,6 @@
 // name it "resolve-maps-link", paste this file, deploy. The function checks the user's
 // token itself, so "Verify JWT" can be switched off for it.
 
-import { createClient } from "npm:@supabase/supabase-js@2.45.4";
-
 const ALLOWED_ORIGINS = [
   "https://harryrosianto.github.io",
   "http://localhost:8766",
@@ -62,12 +60,22 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
 
-  // signed-in users of this project only
+  // signed-in users of this project only: ask Supabase Auth who the access token belongs to.
+  // The site's public (publishable/anon) key arrives in the "apikey" header with every call.
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
-  if (!token) return json({ error: "login_required" }, 401);
-  const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!);
-  const { data: auth } = await supabase.auth.getUser(token);
-  if (!auth?.user) return json({ error: "login_required" }, 401);
+  const apikey = req.headers.get("apikey") ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+  if (!token || !apikey) return json({ error: "login_required" }, 401);
+  try {
+    const who = await fetch(`${Deno.env.get("SUPABASE_URL")}/auth/v1/user`, {
+      headers: { Authorization: `Bearer ${token}`, apikey },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!who.ok) return json({ error: "login_required" }, 401);
+    const user = await who.json();
+    if (!user?.id) return json({ error: "login_required" }, 401);
+  } catch {
+    return json({ error: "auth_unavailable" }, 503);
+  }
 
   let input: URL;
   try {
