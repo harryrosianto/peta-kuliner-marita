@@ -11,6 +11,7 @@ Peta kuliner bergaya game piksel retro dengan warna pastel lembut dan maskot beb
 - **Kartu tempat:** foto tempat & menu, rekomendasi menu, jam buka, perkiraan harga, nilai hati, cerita, tips.
 - **Akses naik transum:** kontributor bisa menulis rute langkah demi langkah (KRL, MRT, LRT, Transjakarta, JakLingko, angkot, bus, jalan kaki, sepeda). Halte dan stasiun terdekat diusulkan otomatis dari data OpenStreetMap. Kalau rute belum diisi, pengunjung tetap bisa membuka rute transum, jalan kaki, atau sepeda dari Google Maps (dihitung dari lokasi mereka saat itu).
 - **Ramah lingkungan (zero waste):** checklist per tempat (boleh bawa wadah/tumbler, piring cuci-ulang, tanpa sedotan plastik, isi ulang air minum, tanpa styrofoam, kemasan ramah lingkungan, porsi bisa diatur, parkir sepeda) yang menjadi skor hijau. Tempat dengan skor 4+ ditandai daun di peta, dan daftar bisa diurutkan dari yang paling hijau. Maskot bebek membagikan tips makan tanpa sampah sekali pakai.
+- **Isi lokasi dari HP:** tombol **PAKAI LOKASIKU (GPS)** saat sedang di tempatnya, atau tempel link dari tombol **Bagikan** di aplikasi Google Maps.
 - **Peta:** gaya piksel pastel dari data OpenStreetMap, lengkap dengan stasiun KRL/MRT/LRT saat di-zoom.
 
 ## Aturan keamanan yang sudah dipasang
@@ -51,6 +52,16 @@ Batasan lain: maks. 30 tempat baru per orang per hari, foto maks. 5 MB (JPG/PNG/
 2. Unggah **isi** folder ini (`index.html`, `config.js`, `mapdata/`, `supabase/`, `README.md`) ke akar repo.
 3. **Settings → Pages → Build and deployment → Source: Deploy from a branch**, pilih `main` dan folder `/ (root)` → **Save**.
 4. Tunggu 1–2 menit, lalu buka `https://<username-github>.github.io/<nama-repo>/`.
+
+### 4b. Pasang fungsi pembaca link Bagikan Google Maps (opsional tapi disarankan)
+Tombol **Bagikan → Salin link** di aplikasi Google Maps memberi link pendek (`maps.app.goo.gl/…`) yang tidak memuat koordinat, dan browser tidak bisa membukanya sendiri. Fungsi kecil di Supabase membuka link itu dan mengambil titiknya.
+
+1. Supabase → **Edge Functions → Deploy a new function → Via Editor**.
+2. Beri nama persis `resolve-maps-link`, tempel isi [`supabase/functions/resolve-maps-link/index.ts`](supabase/functions/resolve-maps-link/index.ts), lalu **Deploy**.
+3. Buka pengaturan fungsinya dan matikan **Verify JWT** (fungsi ini memeriksa login pengguna sendiri; publishable key bukan JWT).
+4. Kalau alamat situsmu bukan `harryrosianto.github.io`, ubah daftar `ALLOWED_ORIGINS` di bagian atas file sebelum deploy.
+
+Tanpa fungsi ini, pengguna tetap bisa memakai tombol **PAKAI LOKASIKU (GPS)**, link panjang, atau ketuk di peta.
 
 ### 5. Jadikan dirimu admin
 Masuk sekali di situs (supaya akunmu terbentuk), lalu jalankan di SQL Editor:

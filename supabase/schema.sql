@@ -25,7 +25,7 @@ create table if not exists public.places (
   lat double precision not null,
   lng double precision not null,
   city text not null check (city in ('jakarta','bandung')),
-  loc_src text not null default 'map' check (loc_src in ('map','link')),
+  loc_src text not null default 'map' check (loc_src in ('map','link','gps')),
   visit_date date,
   rating smallint not null default 0 check (rating between 0 and 5),
   price smallint not null default 0 check (price between 0 and 5),
@@ -54,6 +54,10 @@ alter table public.places add column if not exists eco jsonb not null default '{
 alter table public.places drop constraint if exists places_cat_check;
 alter table public.places add constraint places_cat_check
   check (cat in ('sunda','betawi','padang','chinese','sate','soto','kopi','jajanan','manis','seafood','jepang','comfort','lain'));
+
+-- Sumber titik lokasi: ketuk di peta, link Google Maps, atau GPS HP.
+alter table public.places drop constraint if exists places_loc_src_check;
+alter table public.places add constraint places_loc_src_check check (loc_src in ('map','link','gps'));
 
 create index if not exists places_user_idx on public.places(user_id);
 create index if not exists places_created_idx on public.places(created_at);

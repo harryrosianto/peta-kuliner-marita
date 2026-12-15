@@ -89,6 +89,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn[disabled]{opacity:.6;cursor:wait}
 .btn.small{padding:7px 10px;font-size:.52rem}
 a.btn{text-decoration:none;display:inline-block}
+.locpick{display:flex;flex-wrap:wrap;gap:10px}
 
 /* Tips from the duck */
 .tipbox{margin-top:26px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
@@ -425,11 +426,15 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
     </div>
     <form id="place-form" class="form" novalidate style="margin-top:18px">
       <label class="field full"><span>NAMA TEMPAT *</span><input type="text" id="f-name" maxlength="120" placeholder="mis. Warung Nasi Bu Imas" required></label>
-      <label class="field full"><span>LINK GOOGLE MAPS / KOORDINAT *</span><input type="url" id="f-gmaps" placeholder="Tempel link panjang Google Maps atau &quot;-6.9175, 107.6097&quot;">
-        <span class="note" id="f-gmaps-note">Buka tempatnya di Google Maps, salin link dari address bar (yang berisi @-6.xxx,106.xxx), lalu tempel di sini.</span></label>
       <div class="field full">
-        <span>LOKASI PIN</span>
-        <div class="coord" id="f-coord"><span id="f-coord-text">Belum ada titik.</span><button class="btn small" type="button" id="f-pick">ATAU KETUK DI PETA</button></div>
+        <span>LOKASI *</span>
+        <div class="locpick">
+          <button class="btn yellow" type="button" id="f-gps">PAKAI LOKASIKU (GPS)</button>
+          <button class="btn" type="button" id="f-pick">KETUK DI PETA</button>
+        </div>
+        <label class="field" style="margin-top:10px"><span>ATAU TEMPEL LINK GOOGLE MAPS</span><input type="url" id="f-gmaps" inputmode="url" autocomplete="off" placeholder="mis. https://maps.app.goo.gl/…"></label>
+        <span class="note" id="f-gmaps-note"></span>
+        <div class="coord" id="f-coord" style="margin-top:8px"><span id="f-coord-text">Belum ada titik.</span></div>
       </div>
       <label class="field"><span>KATEGORI</span><select id="f-cat"></select></label>
       <label class="field"><span>AREA / ALAMAT</span><input type="text" id="f-area" maxlength="160" placeholder="mis. Jl. Braga"></label>
@@ -1061,7 +1066,7 @@ function fillDetail(id){
   if(!wish && p.again) facts.push(['BALIK LAGI?',(AGAIN.find(a=>a[0]===p.again)||['',''])[1]]);
   if(p.hours) facts.push(['JAM BUKA',p.hours]);
   facts.push(['SKOR HIJAU',h('span',{},leaves(ecoScore(p)),' '+ecoScore(p)+'/'+ECO.length)]);
-  facts.push(['LOKASI', p.locSrc==='link'?'Akurat (Google Maps)':'Perkiraan (dari peta)']);
+  facts.push(['LOKASI', p.locSrc==='link'?'Akurat (Google Maps)':p.locSrc==='gps'?'Akurat (GPS)':'Perkiraan (dari peta)']);
   if(facts.length) sh.append(h('dl',{class:'facts'},facts.map(([k,v])=>h('div',{},h('dt',{text:k}),h('dd',{},v)))));
   const photos=p.photos||[];
   for (const [kind,label] of KINDS){
@@ -1186,7 +1191,8 @@ function updateCoord(){
   const box=$('#f-coord'); const k=cityOf(form.lat,form.lng);
   if (form.lat==null){ $('#f-coord-text').textContent='Belum ada titik. Tempel link di atas.'; box.classList.remove('bad'); return; }
   box.classList.toggle('bad',!k);
-  $('#f-coord-text').textContent=k?`${CITIES[k].name} · ${form.lat.toFixed(5)}, ${form.lng.toFixed(5)} · ${form.src==='link'?'✔ akurat':'≈ perkiraan'}`:`${form.lat.toFixed(4)}, ${form.lng.toFixed(4)} di luar peta Jakarta & Bandung`;
+  const how = form.src==='link' ? 'akurat (dari link)' : form.src==='gps' ? `akurat (GPS${form.acc?` ±${form.acc} m`:''})` : 'perkiraan (dari peta)';
+  $('#f-coord-text').textContent=k?`${CITIES[k].name} · ${form.lat.toFixed(5)}, ${form.lng.toFixed(5)} · ${how}`:`${form.lat.toFixed(4)}, ${form.lng.toFixed(4)} di luar peta Jakarta & Bandung`;
   renderNear();
 }
 function renderSteps(){
@@ -1221,21 +1227,64 @@ async function renderNear(){
     renderSteps();
   }},modeChip(STOP_MODE[s.type]||'bus'),`${s.name} · ${fmtM(s.m)}`)));
 }
-const GM_HELP='Buka tempatnya di Google Maps, salin link dari address bar (yang berisi @-6.xxx,106.xxx), lalu tempel di sini.';
+const GM_HELP='Lagi di tempatnya? Tekan PAKAI LOKASIKU. Kalau tidak: di aplikasi Google Maps buka tempatnya → Bagikan → Salin link, lalu tempel di sini.';
+// GPS: the phone's own position, for when you are at the place
+$('#f-gps').onclick=()=>{
+  const note=$('#f-gmaps-note'), b=$('#f-gps');
+  if(!('geolocation' in navigator)){ note.className='note err'; note.textContent='Browser ini tidak bisa membaca lokasi. Tempel link Google Maps atau ketuk di peta.'; return; }
+  b.disabled=true; b.textContent='MENCARI LOKASI…'; note.className='note'; note.textContent='Izinkan akses lokasi kalau browser bertanya.';
+  navigator.geolocation.getCurrentPosition(pos=>{
+    b.disabled=false; b.textContent='PAKAI LOKASIKU (GPS)';
+    if(!form) return;
+    const {latitude:lat, longitude:lng, accuracy}=pos.coords; const k=cityOf(lat,lng);
+    if(!k){ note.className='note err'; note.textContent='Lokasimu sekarang di luar peta Jakarta & Bandung. Tempel link Google Maps tempatnya, atau ketuk di peta.'; return; }
+    form.lat=+lat.toFixed(6); form.lng=+lng.toFixed(6); form.src='gps'; form.acc=Math.round(accuracy); updateCoord(); if(k!==city) setCity(k);
+    note.className = accuracy>100 ? 'note err' : 'note';
+    note.textContent = accuracy>100 ? `Lokasi didapat, tapi kurang tepat (±${Math.round(accuracy)} m). Coba di luar ruangan, atau rapikan dengan KETUK DI PETA.` : `Lokasi didapat (±${Math.round(accuracy)} m).`;
+  }, err=>{
+    b.disabled=false; b.textContent='PAKAI LOKASIKU (GPS)'; note.className='note err';
+    note.textContent = err.code===1 ? 'Izin lokasi ditolak. Aktifkan izin lokasi untuk situs ini di pengaturan browser, atau tempel link Google Maps.'
+      : err.code===3 ? 'Lokasi terlalu lama didapat. Coba lagi di tempat terbuka.' : 'Lokasi tidak bisa ditemukan. Coba lagi, atau tempel link Google Maps.';
+  }, {enableHighAccuracy:true, timeout:15000, maximumAge:30000});
+};
+// short share links (maps.app.goo.gl) are opened by our Supabase Edge Function, because a browser cannot follow them itself
+const SHORT_RE=/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\//i;
+async function resolveShortLink(url){
+  if(!sb) throw new Error('offline');
+  const {data,error}=await sb.functions.invoke('resolve-maps-link',{body:{url}});
+  if(error||!data||typeof data.lat!=='number') throw new Error('unresolved');
+  return data;
+}
 $('#f-pick').onclick=()=>{ $('#form-ov').hidden=true; const k=cityOf(form.lat,form.lng); if(k&&k!==city) setCity(k); startPlacing('form'); };
 function parseCoords(str){
   const pats=[/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,/@(-?\d+\.\d+),\s*(-?\d+\.\d+)/,/[?&](?:q|query|ll|destination|center)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i,/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/];
   for (const re of pats){ const m=str.match(re); if(m){ const lat=+m[1], lng=+m[2]; if(Math.abs(lat)<=90&&Math.abs(lng)<=180) return {lat,lng}; } }
   return null;
 }
+let gmapsSeq=0, gmapsTimer=null;
+function useCoords(c, how){
+  const note=$('#f-gmaps-note'); const k=cityOf(c.lat,c.lng);
+  if(!k){ note.className='note err'; note.textContent='Titik dari link itu ada di luar peta Jakarta & Bandung.'; return; }
+  form.lat=+c.lat.toFixed(6); form.lng=+c.lng.toFixed(6); form.src='link'; updateCoord(); if(k!==city) setCity(k);
+  note.className='note'; note.textContent=how;
+}
 $('#f-gmaps').addEventListener('input',e=>{
+  clearTimeout(gmapsTimer); const seq=++gmapsSeq;
   const v=e.target.value.trim(); const note=$('#f-gmaps-note'); note.className='note';
   if(!v){ note.textContent=GM_HELP; return; }
-  const c=parseCoords(v);
-  if(c){ const k=cityOf(c.lat,c.lng); if(!k){ note.className='note err'; note.textContent='Koordinat itu ada di luar peta Jakarta & Bandung.'; return; }
-    form.lat=+c.lat.toFixed(6); form.lng=+c.lng.toFixed(6); form.src='link'; updateCoord(); if(k!==city) setCity(k); note.textContent='✔ Titik akurat diambil dari link.'; }
-  else if(/goo\.gl|maps\.app/i.test(v)){ note.className='note err'; note.textContent='Ini link pendek, isinya tidak memuat koordinat. Buka link-nya di browser dulu, lalu salin link panjang dari address bar. Atau tekan lama titiknya di Google Maps dan salin koordinatnya.'; }
-  else { note.className='note err'; note.textContent='Tidak ada koordinat di teks ini. Pastikan link-nya berisi @-6.xxx,106.xxx.'; }
+  // a pasted share text can carry words around the link: pick the link out
+  const link=(v.match(/https:\/\/\S+/)||[v])[0];
+  const c=parseCoords(link)||parseCoords(v);
+  if(c){ useCoords(c,'Titik akurat diambil dari link.'); return; }
+  if(SHORT_RE.test(link)){
+    note.textContent='Membaca link pendek…';
+    gmapsTimer=setTimeout(async()=>{
+      try{ const r=await resolveShortLink(link); if(seq!==gmapsSeq||!form) return; useCoords(r,'Titik akurat diambil dari link Bagikan.'); }
+      catch(err){ if(seq!==gmapsSeq) return; note.className='note err'; note.textContent='Link ini tidak bisa dibaca. Pakai PAKAI LOKASIKU kalau kamu di sana, atau ketuk di peta.'; }
+    },350);
+    return;
+  }
+  note.className='note err'; note.textContent='Tidak ada lokasi di teks ini. Salin link dari tombol Bagikan di Google Maps, atau pakai GPS.';
 });
 function renderPhotoBoxes(){
   const wrap=$('#f-photos'); wrap.textContent='';
@@ -1283,7 +1332,7 @@ $('#f-save').onclick=async()=>{
       photos.push({id:path,kind:todo[i].kind});
     }
     btn.textContent='MENYIMPAN…';
-    const gm=$('#f-gmaps').value.trim();
+    const gm=($('#f-gmaps').value.match(/https:\/\/\S+/)||[''])[0].slice(0,2000);
     const row={
       name, status:'done', cat:fCat.value, area:$('#f-area').value.trim(), gmaps:/^https:\/\//i.test(gm)?gm:'',
       lat:form.lat, lng:form.lng, city:k, loc_src:form.src||'map', visit_date:$('#f-date').value||null, rating:form.rating||0, price:+fPrice.value||0, again:fAgain.value||'',
